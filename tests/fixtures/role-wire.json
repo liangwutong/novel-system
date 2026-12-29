@@ -1,0 +1,122 @@
+{
+  "W04": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "off",
+    "format": "text",
+    "window": 65536,
+    "max_output": 16384,
+    "slots": [
+      "任务",
+      "叙述",
+      "现场",
+      "接缝"
+    ]
+  },
+  "P07": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "high",
+    "format": "json_object",
+    "window": 98304,
+    "max_output": 24576,
+    "slots": [
+      "章位",
+      "起点",
+      "委托",
+      "卷计划",
+      "后文",
+      "前情",
+      "称谓与所知",
+      "期限",
+      "修改范围"
+    ]
+  },
+  "W01": {
+    "model": "deepseek-flash",
+    "reasoning": "high",
+    "format": "json_object",
+    "window": 65536,
+    "max_output": 12288,
+    "slots": [
+      "接收端",
+      "用途",
+      "双时点",
+      "完整拟发件",
+      "限制",
+      "私有依据",
+      "既发材料"
+    ]
+  },
+  "I01": {
+    "model": "deepseek-flash",
+    "reasoning": "low",
+    "format": "json_object",
+    "window": 32768,
+    "max_output": 8192,
+    "slots": [
+      "委托版",
+      "责任段",
+      "邻段"
+    ]
+  },
+  "L04": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "high",
+    "format": "json_object",
+    "window": 65536,
+    "max_output": 12288,
+    "slots": [
+      "任务",
+      "本书依据",
+      "可变处",
+      "外查限制"
+    ]
+  },
+  "V01": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "high",
+    "format": "json_object",
+    "window": 98304,
+    "max_output": 24576,
+    "slots": [
+      "任务",
+      "前态",
+      "未完",
+      "候选原段",
+      "字段表",
+      "责任区间"
+    ]
+  },
+  "P08": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "high",
+    "format": "json_object",
+    "window": 65536,
+    "max_output": 12288,
+    "slots": [
+      "起点",
+      "声音",
+      "称谓",
+      "视角",
+      "必要行动",
+      "新消息与来源",
+      "可变处",
+      "篇幅",
+      "停点"
+    ]
+  },
+  "V04": {
+    "model": "deepseek-v4-pro",
+    "reasoning": "off",
+    "format": "text",
+    "window": 65536,
+    "max_output": 16384,
+    "slots": [
+      "问题",
+      "视角",
+      "修改范围",
+      "通过条件",
+      "待换原文或原意",
+      "接缝"
+    ]
+  }
+}

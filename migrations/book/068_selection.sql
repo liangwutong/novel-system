@@ -1,0 +1,25 @@
+-- Freeze the actual W05 order once. Only a chosen trial can supply a chapter.
+CREATE TABLE trial_selections (
+    book_id TEXT NOT NULL,
+    parent INTEGER NOT NULL,
+    basis TEXT NOT NULL CHECK(length(basis)=64),
+    swap INTEGER NOT NULL CHECK(swap IN (0,1)),
+    reviewer INTEGER,
+    ballot INTEGER,
+    packet TEXT CHECK(length(packet)=64),
+    disputes TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(disputes)),
+    branch TEXT,
+    writer INTEGER,
+    manifest TEXT CHECK(json_valid(manifest)),
+    PRIMARY KEY(book_id,parent),
+    UNIQUE(book_id,reviewer),
+    UNIQUE(book_id,ballot),
+    UNIQUE(book_id,writer),
+    FOREIGN KEY(book_id,parent) REFERENCES trial_rounds(book_id,parent),
+    FOREIGN KEY(book_id,reviewer) REFERENCES tasks(book_id,task_id),
+    FOREIGN KEY(book_id,ballot) REFERENCES tasks(book_id,task_id),
+    FOREIGN KEY(book_id,branch) REFERENCES trial_writes(book_id,branch),
+    FOREIGN KEY(book_id,writer) REFERENCES writing_candidates(book_id,task_id),
+    CHECK((reviewer IS NULL)=(ballot IS NULL) AND (ballot IS NULL)=(packet IS NULL)),
+    CHECK((branch IS NULL)=(writer IS NULL) AND (writer IS NULL)=(manifest IS NULL))
+) STRICT, WITHOUT ROWID;

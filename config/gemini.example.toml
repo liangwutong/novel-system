@@ -1,0 +1,8 @@
+# 离线装配样例。虚拟项目名仅用于原生请求形状验证，不读取任何凭据。
+space = "replay"
+model_plan = "gemini"
+budget_fen = 0
+purposes = ["probe", "planning", "writer", "summary", "review"]
+
+[endpoints]
+google = "https://aiplatform.googleapis.com/v1/projects/novel-replay/locations/global/publishers/google/models"

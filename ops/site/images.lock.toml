@@ -1,0 +1,15 @@
+platform = "linux/arm64"
+
+[database]
+source = "https://hub.docker.com/v2/repositories/pgvector/pgvector/tags/0.8.7-pg17-bookworm"
+tag = "0.8.7-pg17-bookworm"
+image = "docker.io/pgvector/pgvector@sha256:8863731f8ef4e6d1c38f279ece767fba693ae7bb3adac60492b7f390299d07f4"
+index = "sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd"
+size = 161961802
+
+[objects]
+source = "https://hub.docker.com/v2/repositories/dxflrs/garage/tags/v2.6.0"
+tag = "v2.6.0"
+image = "docker.io/dxflrs/garage@sha256:5de822389154e6c59bf8906097ec1ed48adcc9d159f08f8691b73654e2573a4b"
+index = "sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013"
+size = 27037980

@@ -1,0 +1,8 @@
+# 正式开发方案的离线装配样例。无凭据、无实发授权、无可用预算。
+space = "replay"
+model_plan = "deepseek"
+budget_fen = 0
+purposes = ["probe", "planning", "writer", "summary", "review"]
+
+[endpoints]
+deepseek = "https://api.deepseek.com"

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: localhost/c01-db:fixed
+    container_name: c01-db
+    pull_policy: never
+    environment:
+      POSTGRES_PASSWORD_FILE: /init/password
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=peer --encoding=UTF8 --locale=C"
+      POSTGRES_DB: probe
+    command: [postgres, -c, log_statement=none, -c, log_min_error_statement=panic]
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - pginit:/init:ro
+    networks: [pg]
+  s3:
+    image: localhost/c01-s3:fixed
+    container_name: c01-s3
+    pull_policy: never
+    command: ["/garage", "-c", "/init/garage.toml", server, "--single-node"]
+    environment:
+      RUST_LOG: error
+    ports: ["127.0.0.1:53900:3900"]
+    volumes:
+      - s3data:/var/lib/garage
+      - s3init:/init:ro
+    networks: [s3]
+networks:
+  pg:
+    external: true
+    name: c01_pg
+  s3:
+    external: true
+    name: c01_s3
+volumes:
+  pgdata:
+  s3data:
+  pginit:
+    external: true
+    name: c01-pginit
+  s3init:
+    external: true
+    name: c01-s3init

@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "case": "T09-two-questions",
+  "reviewed": true,
+  "dependencies": {
+    "rules": "one-target-v1",
+    "prompts": "two-lines-v1",
+    "protocol": "4adf74a36ca6715aff219c6ba8f2e05088f010721c814392a65f91b6a439c640",
+    "models": "kimi-k3.1-pro",
+    "materials": "ledger-v1"
+  },
+  "initial": {
+    "budget_fen": 100,
+    "permission": 3,
+    "subject": "沈禾"
+  },
+  "assertions": [
+    "本轮退回第二题，证甲保留第一段原字。",
+    "另次故障把第二题换为第一题，接收应拒绝。",
+    "独立正文回放保留流末块用量。"
+  ],
+  "events": [
+    {
+      "name": "decision",
+      "after": [],
+      "bindings": {
+        "first": {
+          "key": [
+            "问题",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            1
+          ],
+          "paths": [
+            [
+              "context",
+              "questions",
+              0,
+              "alias"
+            ]
+          ]
+        },
+        "second": {
+          "key": [
+            "问题",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            2
+          ],
+          "paths": [
+            [
+              "context",
+              "questions",
+              1,
+              "alias"
+            ]
+          ]
+        },
+        "evidence": {
+          "key": [
+            "证据",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            1
+          ],
+          "paths": [
+            [
+              "context",
+              "materials",
+              0,
+              "alias"
+            ]
+          ]
+        }
+      },
+      "request": {
+        "locator": {
+          "schema": 1,
+          "card": "W03",
+          "mode": "main",
+          "revision": 1,
+          "parent": "卷一/第一章",
+          "chapter": 1,
+          "scene": 1,
+          "branch": "原案",
+          "step": 1,
+          "attempt": 1
+        },
+        "context": {
+          "snapshot": {
+            "commission": 1,
+            "plan": 1,
+            "chapter": 0
+          },
+          "materials": [
+            {
+              "alias": "证甲",
+              "paragraph": 1,
+              "text": "册还在沈禾手里。"
+            }
+          ],
+          "permission": 3,
+          "prerequisites": [
+            "已获准"
+          ],
+          "budget": 100,
+          "retry": 0,
+          "purpose": "取证",
+          "receiver": "kimi-cn",
+          "viewpoint": "沈禾",
+          "template": "v1",
+          "cutoff": 0,
+          "moment": 2,
+          "tools": [],
+          "contract": 1,
+          "questions": [
+            {
+              "alias": "题甲",
+              "subject": "沈禾"
+            },
+            {
+              "alias": "题乙",
+              "subject": "沈禾"
+            }
+          ]
+        },
+        "body": "{\"model\":\"kimi-k3.1-pro\",\"messages\":[{\"role\":\"system\",\"content\":\"只选一道题。\"},{\"role\":\"user\",\"content\":\"题甲 称谓\\n题乙 交接\\n证甲 册还在沈禾手里。\\n题乙是正文中的字样。\"}],\"reasoning_effort\":\"low\",\"max_completion_tokens\":4000,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":false,\"schema\":{\"additionalProperties\":false,\"properties\":{\"决定\":{\"const\":\"退回任务\",\"type\":\"string\"},\"目标问题号\":{\"type\":\"string\"},\"退回原因\":{\"type\":\"string\"},\"依据\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"材料别号\":{\"type\":\"string\"},\"段号\":{\"type\":\"integer\"},\"引句\":{\"type\":\"string\"}},\"required\":[\"材料别号\",\"段号\",\"引句\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"决定\",\"目标问题号\",\"退回原因\",\"依据\"],\"type\":\"object\"}}}}",
+        "body_sha256": "6cf671321fd6f3fc405dd05b155fe15ad6d457719392c18907f4eed0314f4e85",
+        "marks": [
+          [
+            "first",
+            100
+          ],
+          [
+            "second",
+            107
+          ],
+          [
+            "evidence",
+            114
+          ]
+        ]
+      },
+      "sha256": "1d41a06319c3c7b94d262f0b55dab57bb0c193112ac136a7b662dc19090cd0b3",
+      "frames": [
+        "{\"id\":\"c-decision\",\"object\":\"chat.completion\",\"created\":1800000000,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"决定\\\":\\\"退回任务\\\",\\\"目标问题号\\\":\\\"题乙\\\",\\\"退回原因\\\":\\\"尚未交付。\\\",\\\"依据\\\":[{\\\"材料别号\\\":\\\"证甲\\\",\\\"段号\\\":1,\\\"引句\\\":\\\"册还在沈禾手里。\\\"}]}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":260,\"completion_tokens\":60,\"total_tokens\":320}}"
+      ],
+      "output_marks": [
+        [
+          "second",
+          0,
+          183
+        ],
+        [
+          "evidence",
+          0,
+          227
+        ]
+      ],
+      "evidence": true,
+      "fault": null
+    },
+    {
+      "name": "retry",
+      "after": [
+        "decision"
+      ],
+      "bindings": {
+        "first": {
+          "key": [
+            "问题",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            1
+          ],
+          "paths": [
+            [
+              "context",
+              "questions",
+              0,
+              "alias"
+            ]
+          ]
+        },
+        "second": {
+          "key": [
+            "问题",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            2
+          ],
+          "paths": [
+            [
+              "context",
+              "questions",
+              1,
+              "alias"
+            ]
+          ]
+        },
+        "evidence": {
+          "key": [
+            "证据",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            1
+          ],
+          "paths": [
+            [
+              "context",
+              "materials",
+              0,
+              "alias"
+            ]
+          ]
+        }
+      },
+      "request": {
+        "locator": {
+          "schema": 1,
+          "card": "W03",
+          "mode": "main",
+          "revision": 1,
+          "parent": "卷一/第一章",
+          "chapter": 1,
+          "scene": 1,
+          "branch": "原案",
+          "step": 1,
+          "attempt": 2
+        },
+        "context": {
+          "snapshot": {
+            "commission": 1,
+            "plan": 1,
+            "chapter": 0
+          },
+          "materials": [
+            {
+              "alias": "证甲",
+              "paragraph": 1,
+              "text": "册还在沈禾手里。"
+            }
+          ],
+          "permission": 3,
+          "prerequisites": [
+            "已获准"
+          ],
+          "budget": 100,
+          "retry": 1,
+          "purpose": "取证",
+          "receiver": "kimi-cn",
+          "viewpoint": "沈禾",
+          "template": "v1",
+          "cutoff": 0,
+          "moment": 2,
+          "tools": [],
+          "contract": 1,
+          "questions": [
+            {
+              "alias": "题甲",
+              "subject": "沈禾"
+            },
+            {
+              "alias": "题乙",
+              "subject": "沈禾"
+            }
+          ]
+        },
+        "body": "{\"model\":\"kimi-k3.1-pro\",\"messages\":[{\"role\":\"system\",\"content\":\"只选一道题。\"},{\"role\":\"user\",\"content\":\"题甲 称谓\\n题乙 交接\\n证甲 册还在沈禾手里。\\n题乙是正文中的字样。\"}],\"reasoning_effort\":\"low\",\"max_completion_tokens\":4000,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":false,\"schema\":{\"additionalProperties\":false,\"properties\":{\"决定\":{\"const\":\"退回任务\",\"type\":\"string\"},\"目标问题号\":{\"type\":\"string\"},\"退回原因\":{\"type\":\"string\"},\"依据\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"材料别号\":{\"type\":\"string\"},\"段号\":{\"type\":\"integer\"},\"引句\":{\"type\":\"string\"}},\"required\":[\"材料别号\",\"段号\",\"引句\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"决定\",\"目标问题号\",\"退回原因\",\"依据\"],\"type\":\"object\"}}}}",
+        "body_sha256": "6cf671321fd6f3fc405dd05b155fe15ad6d457719392c18907f4eed0314f4e85",
+        "marks": [
+          [
+            "first",
+            100
+          ],
+          [
+            "second",
+            107
+          ],
+          [
+            "evidence",
+            114
+          ]
+        ]
+      },
+      "sha256": "1a1f5fb2cf77e7d091777625c04090dd8c97e3c6f6885631f1ee31007efe3414",
+      "frames": [
+        "{\"id\":\"c-retry\",\"object\":\"chat.completion\",\"created\":1800000000,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"决定\\\":\\\"退回任务\\\",\\\"目标问题号\\\":\\\"题乙\\\",\\\"退回原因\\\":\\\"尚未交付。\\\",\\\"依据\\\":[{\\\"材料别号\\\":\\\"证甲\\\",\\\"段号\\\":1,\\\"引句\\\":\\\"册还在沈禾手里。\\\"}]}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":260,\"completion_tokens\":60,\"total_tokens\":320}}"
+      ],
+      "output_marks": [
+        [
+          "second",
+          0,
+          180
+        ],
+        [
+          "evidence",
+          0,
+          224
+        ]
+      ],
+      "evidence": true,
+      "fault": {
+        "from": "second",
+        "to": "first"
+      }
+    },
+    {
+      "name": "writing",
+      "after": [],
+      "bindings": {
+        "evidence": {
+          "key": [
+            "证据",
+            "开书",
+            "卷一/第一章",
+            "编别号",
+            "原案",
+            1
+          ],
+          "paths": [
+            [
+              "context",
+              "materials",
+              0,
+              "alias"
+            ]
+          ]
+        }
+      },
+      "request": {
+        "locator": {
+          "schema": 1,
+          "card": "W04",
+          "mode": "main",
+          "revision": 1,
+          "parent": "卷一/第一章",
+          "chapter": 1,
+          "scene": 1,
+          "branch": "原案",
+          "step": 1,
+          "attempt": 1
+        },
+        "context": {
+          "snapshot": {
+            "commission": 1,
+            "plan": 1,
+            "chapter": 0
+          },
+          "materials": [
+            {
+              "alias": "证甲",
+              "paragraph": 1,
+              "text": "册还在沈禾手里。"
+            }
+          ],
+          "permission": 3,
+          "prerequisites": [
+            "已获准"
+          ],
+          "budget": 100,
+          "retry": 0,
+          "purpose": "试写",
+          "receiver": "kimi-cn",
+          "viewpoint": "沈禾",
+          "template": "v1",
+          "cutoff": 0,
+          "moment": 2,
+          "tools": [],
+          "contract": 1
+        },
+        "body": "{\"model\":\"kimi-k3.1-pro\",\"messages\":[{\"role\":\"system\",\"content\":\"按原话续写。\"},{\"role\":\"user\",\"content\":\"证甲 册还在沈禾手里。\"}],\"reasoning_effort\":\"high\",\"max_completion_tokens\":16000,\"stream\":true,\"stream_options\":{\"include_usage\":true}}",
+        "body_sha256": "4faa85d7b257a321ec8026985d59b2b6e84cf517925f4f0ab767151e18484e81",
+        "marks": [
+          [
+            "evidence",
+            100
+          ]
+        ]
+      },
+      "sha256": "5099e5944a7ee9c1780b28924b019046d79f10d12597eb9bec1cf25f354272b0",
+      "frames": [
+        "data: {\"id\":\"c-writing\",\"object\":\"chat.completion.chunk\",\"created\":1800000000,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"沈禾没松手。\"},\"finish_reason\":null}]}\n\n",
+        "data: {\"id\":\"c-writing\",\"object\":\"chat.completion.chunk\",\"created\":1800000000,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n",
+        "data: {\"id\":\"c-writing\",\"object\":\"chat.completion.chunk\",\"created\":1800000000,\"model\":\"kimi-k3.1-pro\",\"choices\":[],\"usage\":{\"prompt_tokens\":260,\"completion_tokens\":60,\"total_tokens\":320}}\n\n",
+        "data: [DONE]\n\n"
+      ],
+      "output_marks": [],
+      "evidence": false,
+      "fault": null
+    }
+  ]
+}

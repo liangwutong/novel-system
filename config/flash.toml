@@ -1,0 +1,5 @@
+space="live"
+budget_fen=7000
+purposes=["probe","planning","summary","review","writer"]
+[endpoints]
+deepseek="https://api.deepseek.com"

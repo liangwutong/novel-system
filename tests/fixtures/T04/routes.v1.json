@@ -1,0 +1,49 @@
+{
+  "W04": {
+    "provider": "kimi",
+    "model": "kimi-k3.1-pro",
+    "params": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 16000,
+      "stream": true,
+      "stream_options": {"include_usage": true}
+    },
+    "materials": ["续写当场交接。", "沈禾近视角。", "沈禾拿着原账册，许川伸手。", "“给我。”"],
+    "frames": [
+      "data: {\"id\":\"c-1\",\"object\":\"chat.completion.chunk\",\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"只供推理\"},\"finish_reason\":null}]}\n\n",
+      "data: {\"id\":\"c-1\",\"object\":\"chat.completion.chunk\",\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"沈禾把账册\"},\"finish_reason\":null}]}\n\n",
+      "data: {\"id\":\"c-1\",\"object\":\"chat.completion.chunk\",\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"递了过去。\"},\"finish_reason\":\"stop\"}]}\n\n",
+      "data: {\"id\":\"c-1\",\"object\":\"chat.completion.chunk\",\"model\":\"kimi-k3.1-pro\",\"choices\":[],\"usage\":{\"prompt_tokens\":300,\"completion_tokens\":60,\"total_tokens\":360,\"completion_tokens_details\":{\"reasoning_tokens\":45}}}\n\n",
+      "data: [DONE]\n\n"
+    ]
+  },
+  "I01": {
+    "provider": "qwen",
+    "model": "qwen4-max",
+    "params": {
+      "enable_thinking": false,
+      "max_completion_tokens": 8000,
+      "stream": false,
+      "response_format": {"type": "json_schema"}
+    },
+    "materials": ["委托第一版。", "沈禾须亲手将原账册交给许川。", "两人都在渡口。"],
+    "frames": [
+      "{\"id\":\"c-2\",\"object\":\"chat.completion\",\"model\":\"qwen4-max\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"段号\\\":1,\\\"引句\\\":\\\"沈禾须亲手将原账册交给许川。\\\"}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":301,\"completion_tokens\":61,\"total_tokens\":362}}"
+    ]
+  },
+  "V02": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "params": {
+      "thinking": {"type": "enabled"},
+      "reasoning_effort": "low",
+      "max_tokens": 8000,
+      "stream": false,
+      "response_format": {"type": "json_object"}
+    },
+    "materials": ["普通核验。", "核交接。", "沈禾把账册递了过去。", "沈禾近视角。", "许川伸手。"],
+    "frames": [
+      "{\"id\":\"c-3\",\"object\":\"chat.completion\",\"model\":\"deepseek-v4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"reasoning_content\":\"只供推理\",\"content\":\"{\\\"结论\\\":\\\"通过\\\",\\\"依据\\\":\\\"沈禾把账册递了过去。\\\"}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":302,\"completion_tokens\":62,\"total_tokens\":364,\"prompt_cache_hit_tokens\":42,\"prompt_cache_miss_tokens\":260,\"completion_tokens_details\":{\"reasoning_tokens\":40}}}"
+    ]
+  }
+}
